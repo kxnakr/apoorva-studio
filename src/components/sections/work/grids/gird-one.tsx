@@ -37,6 +37,7 @@ export const GridOne = () => {
           width={748}
           height={421}
           quality={100}
+          unoptimized
           className="w-full h-full object-cover"
         />
 
