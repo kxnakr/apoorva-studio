@@ -6,6 +6,7 @@ type AnimatedLinkProps = {
   href: string;
   className?: string;
   decorationClassName?: string;
+  onClick?: () => void;
 };
 
 const AnimatedLink = ({
@@ -13,6 +14,7 @@ const AnimatedLink = ({
   href,
   className,
   decorationClassName,
+  onClick,
 }: AnimatedLinkProps) => {
   return (
     <span
@@ -24,6 +26,7 @@ const AnimatedLink = ({
       <Link
         href={href}
         target={href.startsWith("http") ? "_blank" : "_self"}
+        onClick={onClick}
         className="relative after:content-['\2197'] after:absolute after:bottom-0 after:-right-3 after:text-sm group-hover:after:font-light after:font-sans after:opacity-0 after:transition-all after:duration-300 group-hover:after:opacity-100 group-hover:after:-right-4"
       >
         {label}

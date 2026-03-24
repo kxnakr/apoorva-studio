@@ -1,6 +1,7 @@
 import { useDrawer } from "@/hooks/useDrawer";
 import { generateImageArray } from "@/lib/utils";
 import Image from "next/image";
+import { event } from "onedollarstats";
 
 export const GridOne = () => {
   const { openDrawer } = useDrawer();
@@ -9,7 +10,8 @@ export const GridOne = () => {
     <div className="flex flex-col lg:grid grid-cols-10 grid-rows-9 gap-16 lg:gap-4">
       <div
         className="col-span-6 row-span-5 relative space-y-4"
-        onClick={() =>
+        onClick={() => {
+          event("open-project", "/", { label: "Under the spell | VR game" });
           openDrawer({
             id: "under-the-spell",
             title: "Under the spell | VR game",
@@ -29,7 +31,7 @@ export const GridOne = () => {
               }),
             ],
           })
-        }
+        }}
       >
         <Image
           src="https://image.mux.com/uuXvrZaQlP02G8yYVCVUX02qoxDxdlhuvH003ZYgi2KgCk/animated.gif?width=640"
@@ -48,7 +50,8 @@ export const GridOne = () => {
 
       <div
         className="col-span-4 row-span-9 col-start-7 relative space-y-4"
-        onClick={() =>
+        onClick={() => {
+          event("open-project", "/", { label: "SHE | VR Game Research" });
           openDrawer({
             id: "she",
             title:
@@ -60,7 +63,7 @@ export const GridOne = () => {
               }),
             ],
           })
-        }
+        }}
       >
         <div className="overflow-hidden h-full">
           <Image
@@ -79,7 +82,8 @@ export const GridOne = () => {
 
       <div
         className="col-span-3 row-span-4 col-start-4 row-start-6t relative space-y-4"
-        onClick={() =>
+        onClick={() => {
+          event("open-project", "/", { label: "Kantha in Nanoor | Craft Research" });
           openDrawer({
             id: "kantha",
             title: "Kantha in Nanoor I Craft Research & Documentation",
@@ -90,7 +94,7 @@ export const GridOne = () => {
               }),
             ],
           })
-        }
+        }}
       >
         <div className="overflow-hidden h-full">
           <Image

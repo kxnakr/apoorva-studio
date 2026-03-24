@@ -1,6 +1,7 @@
 import { useDrawer } from "@/hooks/useDrawer";
 import { generateImageArray } from "@/lib/utils";
 import Image from "next/image";
+import { event } from "onedollarstats";
 
 const logoDesignTitle = "Logo Design & Branding";
 
@@ -11,7 +12,8 @@ export const GridTwo = () => {
     <div className="flex flex-col lg:grid grid-cols-9 grid-rows-9 gap-16 lg:gap-4 lg:mt-10">
       <div
         className="col-span-3 row-span-9 relative space-y-4"
-        onClick={() =>
+        onClick={() => {
+          event("open-project", "/", { label: logoDesignTitle });
           openDrawer({
             id: "logo-design",
             title: logoDesignTitle,
@@ -51,7 +53,7 @@ export const GridTwo = () => {
               }),
             ],
           })
-        }
+        }}
       >
         <div className="overflow-hidden h-full">
           <Image
@@ -70,7 +72,8 @@ export const GridTwo = () => {
 
       <div
         className="col-span-3 row-span-7 col-start-4 relative space-y-4"
-        onClick={() =>
+        onClick={() => {
+          event("open-project", "/", { label: "Cultural Appropriation | Research Paper" });
           openDrawer({
             id: "research-paper",
             title:
@@ -94,7 +97,7 @@ export const GridTwo = () => {
               }),
             ],
           })
-        }
+        }}
       >
         <div className="overflow-hidden h-full">
           <Image
@@ -113,7 +116,8 @@ export const GridTwo = () => {
 
       <div
         className="col-span-3 row-span-5 col-start-7 relative space-y-4"
-        onClick={() =>
+        onClick={() => {
+          event("open-project", "/", { label: "Bequest | Catalogue Design" });
           openDrawer({
             id: "bequest",
             title: "Bequest | Catalogue Design",
@@ -142,7 +146,7 @@ export const GridTwo = () => {
               }),
             ],
           })
-        }
+        }}
       >
         <div className="overflow-hidden h-full">
           <Image

@@ -1,6 +1,7 @@
 import { useDrawer } from "@/hooks/useDrawer";
 import { generateImageArray } from "@/lib/utils";
 import Image from "next/image";
+import { event } from "onedollarstats";
 
 const threeDProjectsTitle =
   "Modern Comfort | Interior Realistic 3D Visualization";
@@ -14,7 +15,8 @@ export const GridThree = () => {
     <div className="flex flex-col lg:grid grid-cols-12 grid-rows-9 gap-16 lg:gap-4 lg:max-h-[48rem]">
       <div
         className="col-span-4 row-span-9 relative space-y-4"
-        onClick={() =>
+        onClick={() => {
+          event("open-project", "/", { label: threeDProjectsTitle });
           openDrawer({
             id: "3d-visualization",
             title: threeDProjectsTitle,
@@ -25,7 +27,7 @@ export const GridThree = () => {
               }),
             ],
           })
-        }
+        }}
       >
         <div className="overflow-hidden h-full">
           <Image
@@ -44,7 +46,8 @@ export const GridThree = () => {
 
       <div
         className="col-span-8 row-span-5 col-start-5 relative space-y-4"
-        onClick={() =>
+        onClick={() => {
+          event("open-project", "/", { label: systemThinkingTitle });
           openDrawer({
             id: "system-thinking",
             title: systemThinkingTitle,
@@ -55,7 +58,7 @@ export const GridThree = () => {
               }),
             ],
           })
-        }
+        }}
       >
         <div className="overflow-hidden h-full">
           <Image
@@ -74,7 +77,8 @@ export const GridThree = () => {
 
       <div
         className="col-span-4 row-span-4 col-start-9 row-start-6 relative space-y-4"
-        onClick={() =>
+        onClick={() => {
+          event("open-project", "/", { label: twoDProjectsTitle });
           openDrawer({
             id: "illustrations",
             title: twoDProjectsTitle,
@@ -85,7 +89,7 @@ export const GridThree = () => {
               }),
             ],
           })
-        }
+        }}
       >
         <div className="overflow-hidden h-full">
           <Image

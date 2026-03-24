@@ -3,6 +3,7 @@ import { Nunito } from "next/font/google";
 import "../styles/globals.css";
 import { SmoothCursor } from "@/components/basic/smooth-cursor";
 import { ProjectDrawer } from "@/components/basic/project-drawer";
+import Analytics from "@/utils/analytics";
 
 const nunito = Nunito({
   variable: "--font-nunito",
@@ -98,6 +99,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={nunito.variable}>
+        <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

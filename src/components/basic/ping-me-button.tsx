@@ -3,13 +3,14 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import Link from "next/link";
+import { event } from "onedollarstats";
 
 const PingMeButton = () => {
   const [isHovered, setIsHovered] = useState(false);
   const email = "hey@apoorva.studio";
 
   return (
-    <Link href={`mailto:${email}`}>
+    <Link href={`mailto:${email}`} onClick={() => event("click-ping-me", "/", { label: "Ping Me Button" })}>
       <motion.button
         className="relative overflow-hidden border border-gray-800 px-6 py-4 font-medium text-gray-800 select-none"
         onHoverStart={() => setIsHovered(true)}

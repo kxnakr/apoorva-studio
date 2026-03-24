@@ -9,6 +9,7 @@ import {
   useScrollAnimation,
   useStaggerAnimation,
 } from "@/lib/useScrollAnimation";
+import { event } from "onedollarstats";
 
 const links = [
   {
@@ -95,7 +96,17 @@ const Navbar = () => {
           className="hidden lg:flex flex-col text-lg text-gray-600 text-right font-normal"
         >
           {links.map((link) => (
-            <AnimatedLink key={link.href} {...link} />
+            <AnimatedLink
+              key={link.href}
+              {...link}
+              onClick={
+                link.label === "resume"
+                  ? () => event("click-resume", "/", { label: "Resume" })
+                  : link.label === "linkedIn"
+                    ? () => event("click-linkedin", "/", { label: "LinkedIn" })
+                    : undefined
+              }
+            />
           ))}
         </div>
 
